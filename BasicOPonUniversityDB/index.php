@@ -66,6 +66,16 @@ while ($line = mysqli_fetch_array($result2, MYSQLI_ASSOC)) {
     <body>
         <b>Home</b> &nbsp;&nbsp; <a href="dispTranscript.php">Transcript</a>
         <p></p>
+        <?php
+            if (isset($_SESSION['undo'][$table_name]) &&
+                count($_SESSION['undo'][$table_name]) > 0) {
+                ?>
+                <input type="button"
+                    value="Undo Delete"
+                    onclick="window.location.href='undoDelRow.php?mn=<?php print $mn; ?>'"/>
+                <?php
+            }
+        ?>
         <table>
             <tr>
                 <?php
@@ -145,7 +155,7 @@ while ($line = mysqli_fetch_array($result2, MYSQLI_ASSOC)) {
                 ?>
             </tr>
         </table>
-        <div id="newdatadiv" style="display: block">
+        <!-- <div id="newdatadiv" style="display: block">
             <input id="numcols" type="hidden" value="" />
             <table>
                 <tr>
@@ -159,7 +169,25 @@ while ($line = mysqli_fetch_array($result2, MYSQLI_ASSOC)) {
                     <td><input type="button" onclick="addNewRowJQ()" value="New Row"/></td>
                 </tr>
             </table>
-        </div>
+        </div> -->
+        <div id="newdatadiv" style="display: block"
+     data-columns='<?php print htmlspecialchars(json_encode($fields), ENT_QUOTES, "UTF-8"); ?>'>
+
+    <label>Number of rows:</label>
+    <input type="number" id="rowCount" min="1" max="50" />
+
+    <input type="button" onclick="generateInsertRows()" value="Enter"/>
+</div>
+
+<div id="datainputdiv" style="display: none">
+    <form action="enterTableRow.php" method="post">
+        <input type="hidden" name="mn" value="<?php print $mn; ?>" />
+
+        <div id="insertRows"></div>
+
+        <input type="submit" value="Insert"/>
+    </form>
+</div>
         <div id="datainputdiv" style="display: none">
             <form action="enterTableRow.php" method="post">
                 <input id="mn" type="hidden" name="mn" value="<?php print $mn; ?>" />

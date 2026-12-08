@@ -6,6 +6,54 @@ function addNewRowJQ() {
     $("#newdatadiv").hide();
     $("#datainputdiv").show();
 }
+// ----------------------
+function generateInsertRows() {
+
+    var count = parseInt(document.getElementById("rowCount").value);
+
+    if (isNaN(count) || count < 1 || count > 50) {
+        alert("Please enter a number between 1 and 50.");
+        return;
+    }
+
+    var columns = JSON.parse(
+        document.getElementById("newdatadiv").dataset.columns
+    );
+
+    var container = document.getElementById("insertRows");
+    container.innerHTML = "";
+
+    for (var i = 0; i < count; i++) {
+
+        var table = document.createElement("table");
+        var row = document.createElement("tr");
+
+        var heading = document.createElement("td");
+        heading.textContent = "Row " + (i + 1);
+        row.appendChild(heading);
+
+        columns.forEach(function(column) {
+
+            var cell = document.createElement("td");
+
+            var input = document.createElement("input");
+            input.type = "text";
+            input.name = "rows[" + i + "][" + column + "]";
+            input.placeholder = column;
+            input.size = 10;
+
+            cell.appendChild(input);
+            row.appendChild(cell);
+        });
+
+        table.appendChild(row);
+        container.appendChild(table);
+    }
+
+    document.getElementById("newdatadiv").style.display = "none";
+    document.getElementById("datainputdiv").style.display = "block";
+}
+// -------------
 
 function editThisRow(x,y,u) {
     const xhttp = new XMLHttpRequest();
